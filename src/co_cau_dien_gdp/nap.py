@@ -713,38 +713,327 @@ class BoNapWorldBankApi(BoNapDuLieu):
         )
         return tat_ca_ban_ghi
 
-    def nap(self) -> pd.DataFrame:
-        """Nap du lieu tu World Bank API va tra ve DataFrame ban dau.
+    @staticmethod
+    def lam_phang_ban_ghi(ban_ghi: list[dict[str, object]]) -> pd.DataFrame:
+        """Chuyen danh sach ban ghi JSON long nhau cua World Bank thanh DataFrame.
+
+        Tham so:
+            ban_ghi: Danh sach tu dien ban ghi lay tu phan tu thu hai cua API.
+
+        Tra ve:
+            Bang pandas DataFrame phang voi cac cot chuan hoa.
+
+        Ngoai le:
+            LoiDuLieuRong: Khi danh sach ban ghi rong.
+            LoiDinhDangDuLieu: Khi co phan tu khong phai tu dien hop le.
+        """
+        if not ban_ghi:
+            raise LoiDuLieuRong("Danh sach ban ghi World Bank rong, khong the chuyen doi.")
+
+        cac_dong: list[dict[str, object]] = []
+        for dong in ban_ghi:
+            if not isinstance(dong, dict):
+                raise LoiDinhDangDuLieu(
+                    "Ban ghi World Bank khong dung dinh dang tu dien JSON."
+                )
+
+            quoc_gia = dong.get("country")
+            chi_so = dong.get("indicator")
+            country_id = quoc_gia.get("id") if isinstance(quoc_gia, dict) else None
+            country_name = quoc_gia.get("value") if isinstance(quoc_gia, dict) else None
+            indicator_id = chi_so.get("id") if isinstance(chi_so, dict) else None
+            indicator_name = chi_so.get("value") if isinstance(chi_so, dict) else None
+
+            cac_dong.append(
+                {
+                    "country_id": country_id,
+                    "country_name": country_name,
+                    "countryiso3code": dong.get("countryiso3code"),
+                    "indicator_id": indicator_id,
+                    "indicator_name": indicator_name,
+                    "date": dong.get("date"),
+                    "value": dong.get("value"),
+                    "unit": dong.get("unit"),
+                    "obs_status": dong.get("obs_status"),
+                    "decimal": dong.get("decimal"),
+                }
+            )
+
+        return pd.DataFrame(cac_dong)
+
+    def _kiem_tra_bang_world_bank(self, df: pd.DataFrame, nhan_nguon: str) -> None:
+        """Kiem tra bang khong rong, du cot bat buoc va khong toan gia tri thieu."""
+        if df.empty:
+            raise LoiDuLieuRong(f"Nguon du lieu '{nhan_nguon}' khong co dong du lieu.")
+
+        BoNapEmberCsv.kiem_tra_cot(
+            df=df,
+            cot_bat_buoc=self._cot_bat_buoc,
+            ten_tep=nhan_nguon,
+        )
+
+        if "date" in df.columns:
+            nam_hop_le = pd.to_numeric(df["date"], errors="coerce")
+            if nam_hop_le.isna().all():
+                raise LoiDinhDangDuLieu(
+                    f"Nguon '{nhan_nguon}', cot 'date' toan gia tri thieu hoac sai kieu."
+                )
+
+        if "value" in df.columns:
+            gia_tri_so = pd.to_numeric(df["value"], errors="coerce")
+            if gia_tri_so.isna().all():
+                raise LoiDinhDangDuLieu(
+                    f"Nguon '{nhan_nguon}', cot 'value' toan gia tri thieu hoac sai kieu."
+                )
+
+        if "countryiso3code" in df.columns:
+            ma_quoc_gia = df["countryiso3code"].dropna().astype(str).str.strip()
+            if (ma_quoc_gia == "").all():
+                raise LoiDinhDangDuLieu(
+                    f"Nguon '{nhan_nguon}', cot 'countryiso3code' toan gia tri thieu."
+                )
+
+    def tai_va_chuyen_doi(self) -> pd.DataFrame:
+        """Goi API nhieu trang, lam phang JSON thanh DataFrame va kiem tra schema.
 
         Tham so:
             Khong co tham so.
 
         Tra ve:
-            Bang du lieu tho dang pandas DataFrame.
+            Bang du lieu World Bank phang dang pandas DataFrame (khong ghi tep).
+
+        Ngoai le:
+            LoiKetNoiApi: Khi loi mang, HTTP loi hoac API tra thong bao loi.
+            LoiDinhDangDuLieu: Khi phan hoi sai dinh dang hoac cot toan gia tri thieu.
+            LoiDuLieuRong: Khi khong co ban ghi nao.
+            LoiThieuCot: Khi thieu cot bat buoc.
+        """
+        ban_ghi = self.tai_du_lieu_tho_api()
+        df = self.lam_phang_ban_ghi(ban_ghi=ban_ghi)
+        self._kiem_tra_bang_world_bank(df=df, nhan_nguon=self._url_goc)
+        return df
+
+    def luu_bo_dem(
+        self,
+        df: pd.DataFrame,
+        duong_dan_luu: str | Path | None = None,
+    ) -> Path:
+        """Luu DataFrame World Bank vao tep bo dem (CSV hoac JSON) tai data/external/.
+
+        Tham so:
+            df: Bang du lieu World Bank da lam phang.
+            duong_dan_luu: Duong dan tep dich; neu None se dung `self.duong_dan`.
+
+        Tra ve:
+            Doi tuong Path tro toi tep bo dem vua ghi.
+
+        Ngoai le:
+            LoiDinhDangDuLieu: Khi duong dan dich la URL hoac sai duoi tep (.csv/.json).
+            LoiDuLieuRong: Khi bang du lieu can luu bi rong.
+            LoiThieuCot: Khi bang du lieu thieu cot bat buoc.
+        """
+        dich = Path(duong_dan_luu) if duong_dan_luu is not None else self._duong_dan
+        if str(dich).strip().startswith(("http://", "https://")):
+            raise LoiDinhDangDuLieu(
+                "Khong the luu bo dem vao URL; hay truyen duong dan tep hop le."
+            )
+
+        duoi_tep = dich.suffix.lower()
+        if duoi_tep not in {".csv", ".json"}:
+            raise LoiDinhDangDuLieu(
+                f"Tep bo dem '{dich}' phai co phan mo rong .csv hoac .json."
+            )
+
+        self._kiem_tra_bang_world_bank(df=df, nhan_nguon=str(dich))
+        dich.parent.mkdir(parents=True, exist_ok=True)
+
+        if duoi_tep == ".csv":
+            df.to_csv(dich, index=False, encoding=self._encoding)
+        else:
+            df.to_json(dich, orient="records", force_ascii=False, indent=2)
+
+        NHAT_KY.info(
+            "Da luu bo dem World Bank tai '%s': %d dong, %d cot.",
+            dich,
+            len(df),
+            len(df.columns),
+        )
+        return dich
+
+    def tai_va_luu_bo_dem(self) -> Path:
+        """Tai toan bo du lieu tu World Bank API va luu vao tep bo dem offline.
+
+        Tham so:
+            Khong co tham so.
+
+        Tra ve:
+            Doi tuong Path tro toi tep bo dem da luu.
 
         Ngoai le:
             LoiKetNoiApi: Khi goi API that bai.
-            LoiDinhDangDuLieu: Khi du lieu phan hoi sai dinh dang.
-            LoiDuLieuRong: Khi khong co ban ghi nao.
+            LoiDinhDangDuLieu: Khi du lieu hoac duong dan luu sai dinh dang.
+            LoiDuLieuRong: Khi API khong tra ve du lieu.
+            LoiThieuCot: Khi bang ket qua thieu cot bat buoc.
         """
-        ban_ghi = self.tai_du_lieu_tho_api()
-        return pd.DataFrame(ban_ghi)
+        df = self.tai_va_chuyen_doi()
+        return self.luu_bo_dem(df=df)
+
+    def _doc_bo_dem_csv(self) -> pd.DataFrame:
+        """Doc tep bo dem CSV World Bank va xu ly loi ma hoa/dinh dang."""
+        with open(self._duong_dan, "rb") as tep_nhi_phan:
+            dau_tep = tep_nhi_phan.read(4)
+
+        encoding_doc = self._encoding
+        if self._encoding.lower() in {"utf-8", "utf8"} and dau_tep.startswith(
+            b"\xef\xbb\xbf"
+        ):
+            encoding_doc = "utf-8-sig"
+
+        try:
+            df = pd.read_csv(self._duong_dan, encoding=encoding_doc)
+        except EmptyDataError as loi:
+            raise LoiDuLieuRong(
+                f"Tep bo dem CSV '{self._duong_dan}' khong co du lieu."
+            ) from loi
+        except (ParserError, UnicodeDecodeError, LookupError, OSError) as loi:
+            raise LoiDinhDangDuLieu(
+                f"Tep bo dem CSV '{self._duong_dan}' sai dinh dang hoac encoding: {loi}"
+            ) from loi
+        return df
+
+    def _doc_bo_dem_json(self) -> pd.DataFrame:
+        """Doc tep bo dem JSON (khuon [metadata, records] hoac danh sach phang)."""
+        try:
+            noi_dung = self._duong_dan.read_text(encoding=self._encoding)
+            du_lieu = json.loads(noi_dung)
+        except (UnicodeDecodeError, json.JSONDecodeError, OSError) as loi:
+            raise LoiDinhDangDuLieu(
+                f"Tep bo dem JSON '{self._duong_dan}' khong hop le: {loi}"
+            ) from loi
+
+        if (
+            isinstance(du_lieu, list)
+            and len(du_lieu) >= 2
+            and isinstance(du_lieu[0], dict)
+            and "pages" in du_lieu[0]
+        ):
+            _, ban_ghi = self._kiem_tra_phan_hoi_api(phan_hoi=du_lieu, trang=1)
+            return self.lam_phang_ban_ghi(ban_ghi=ban_ghi)
+
+        if isinstance(du_lieu, list):
+            if not du_lieu:
+                raise LoiDuLieuRong(f"Tep bo dem JSON '{self._duong_dan}' bi rong.")
+            if any(not isinstance(dong, dict) for dong in du_lieu):
+                raise LoiDinhDangDuLieu(
+                    f"Tep bo dem JSON '{self._duong_dan}' chua phan tu khong hop le."
+                )
+            if "country" in du_lieu[0] and isinstance(du_lieu[0]["country"], dict):
+                return self.lam_phang_ban_ghi(ban_ghi=du_lieu)
+            return pd.DataFrame(du_lieu)
+
+        raise LoiDinhDangDuLieu(
+            f"Tep bo dem JSON '{self._duong_dan}' phai co cau truc danh sach."
+        )
+
+    def _doc_tu_bo_dem(self) -> pd.DataFrame:
+        """Doc du lieu offline tu tep bo dem World Bank (.csv hoac .json)."""
+        if not self._duong_dan.exists():
+            raise LoiTepKhongTonTai(
+                f"Khong tim thay tep bo dem World Bank: '{self._duong_dan}'."
+            )
+        if not self._duong_dan.is_file():
+            raise LoiTepKhongTonTai(
+                f"Duong dan '{self._duong_dan}' khong phai la tep tin hop le."
+            )
+        if self._duong_dan.stat().st_size == 0:
+            raise LoiDuLieuRong(
+                f"Tep bo dem World Bank '{self._duong_dan}' bi rong (0 byte)."
+            )
+
+        duoi_tep = self._duong_dan.suffix.lower()
+        if duoi_tep == ".csv":
+            df = self._doc_bo_dem_csv()
+        elif duoi_tep == ".json":
+            df = self._doc_bo_dem_json()
+        else:
+            raise LoiDinhDangDuLieu(
+                f"Tep bo dem '{self._duong_dan}' khong co dinh dang .csv hoac .json."
+            )
+
+        self._kiem_tra_bang_world_bank(df=df, nhan_nguon=str(self._duong_dan))
+        NHAT_KY.info(
+            "Da nap du lieu World Bank tu bo dem '%s': %d dong, %d cot.",
+            self._duong_dan,
+            len(df),
+            len(df.columns),
+        )
+        return df
+
+    def nap(self) -> pd.DataFrame:
+        """Nap du lieu World Bank tu URL API hoac tu tep bo dem offline (khong ghi tep).
+
+        Tham so:
+            Khong co tham so.
+
+        Tra ve:
+            Bang du lieu World Bank phang dang pandas DataFrame.
+
+        Ngoai le:
+            LoiTepKhongTonTai: Khi tep bo dem khong ton tai hoac la thu muc.
+            LoiKetNoiApi: Khi goi API that bai.
+            LoiDinhDangDuLieu: Khi du lieu sai dinh dang hoac cot toan gia tri thieu.
+            LoiDuLieuRong: Khi nguon du lieu khong co ban ghi nao.
+            LoiThieuCot: Khi bang du lieu thieu cot bat buoc.
+        """
+        duong_dan_chuoi = str(self._duong_dan).strip()
+        if duong_dan_chuoi.startswith(("http://", "https://")):
+            return self.tai_va_chuyen_doi()
+        return self._doc_tu_bo_dem()
+
+
+def _la_tep_csv_world_bank(duong_dan: Path) -> bool:
+    """Kiem tra nhanh dong tieu de cua tep CSV de nhan dien bo dem World Bank."""
+    if not duong_dan.exists() or not duong_dan.is_file():
+        return False
+    if duong_dan.suffix.lower() != ".csv" or duong_dan.stat().st_size == 0:
+        return False
+    try:
+        with open(duong_dan, "r", encoding="utf-8-sig") as tep:
+            dong_dau = tep.readline().strip()
+    except (UnicodeDecodeError, OSError):
+        return False
+    cac_cot = {cot.strip().strip('"') for cot in dong_dau.split(",")}
+    return "countryiso3code" in cac_cot or "indicator_id" in cac_cot
+
+
+def _tao_bo_nap(duong_dan: str | Path) -> BoNapDuLieu:
+    """Chon lop bo nap phu hop (World Bank API/bo dem hoac CSV Ember)."""
+    duong_dan_chuoi = str(duong_dan).strip()
+    if duong_dan_chuoi.startswith(("http://", "https://")):
+        return BoNapWorldBankApi(duong_dan=duong_dan_chuoi)
+
+    duong_dan_tep = Path(duong_dan)
+    if duong_dan_tep.suffix.lower() == ".json" or _la_tep_csv_world_bank(duong_dan_tep):
+        return BoNapWorldBankApi(duong_dan=duong_dan_tep)
+
+    return BoNapEmberCsv(duong_dan=duong_dan_tep)
 
 
 def nap_du_lieu(duong_dan: str | Path) -> pd.DataFrame:
-    """Ham cong khai nap du lieu tu tep nguon (lop vo mong goi BoNapEmberCsv).
+    """Ham cong khai nap du lieu tu nguon Ember CSV hoac World Bank API/bo dem.
 
     Tham so:
-        duong_dan: Duong dan toi tep du lieu CSV Ember.
+        duong_dan: Duong dan tep nguon (.csv, .json) hoac URL World Bank API.
 
     Tra ve:
-        Bang du lieu tho dang pandas DataFrame.
+        Bang du lieu tho dang pandas DataFrame (khong ghi tep).
 
     Ngoai le:
         LoiTepKhongTonTai: Khi tep khong ton tai.
-        LoiDuLieuRong: Khi tep rong.
-        LoiDinhDangDuLieu: Khi tep sai dinh dang hoac encoding.
-        LoiThieuCot: Khi tep thieu cot bat buoc.
+        LoiKetNoiApi: Khi goi World Bank API that bai.
+        LoiDuLieuRong: Khi nguon du lieu rong.
+        LoiDinhDangDuLieu: Khi tep/phan hoi sai dinh dang hoac encoding.
+        LoiThieuCot: Khi bang du lieu thieu cot bat buoc.
     """
-    bo_nap = BoNapEmberCsv(duong_dan=duong_dan)
+    bo_nap = _tao_bo_nap(duong_dan=duong_dan)
     return bo_nap.nap()
