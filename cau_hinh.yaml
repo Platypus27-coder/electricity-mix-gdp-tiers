@@ -10,6 +10,7 @@ du_lieu:
   ember_yearly: "data/raw/release_generation_yearly_lower.csv"
   ember_monthly: "data/raw/release_generation_monthly_lower.csv"
   world_bank: "data/raw/API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_66103.csv"
+  world_bank_api_cache: "data/external/world_bank_gdp_ppp.csv"
   external: "data/external"
   interim: "data/interim"
   processed: "data/processed"
@@ -32,3 +33,23 @@ nguon_dien:
   - "Wind"
   - "Solar"
   - "Fossil"
+
+# Cau hinh nap du lieu tu World Bank REST API
+world_bank_api:
+  url_goc: "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD"
+  chi_so: "NY.GDP.PCAP.PP.KD"
+  dinh_dang: "json"
+  source: 2
+  nam_bat_dau: 2000
+  nam_ket_thuc: 2025
+  per_page: 1000
+  timeout_giay: 30
+  so_lan_thu_lai: 3
+  duong_dan_bo_dem: "data/external/world_bank_gdp_ppp.csv"
+  cot_bat_buoc:
+    - "countryiso3code"
+    - "country_name"
+    - "indicator_id"
+    - "date"
+    - "value"
+
