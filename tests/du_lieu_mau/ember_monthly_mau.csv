@@ -1,0 +1,35 @@
+Area,ISO 3 code,Date,Area type,Electricity source,Is aggregated source,Generation (TWh),Generation YoY change (TWh),Generation YoY change (%),Share of generation (%),Share of generation YoY change (% points),Emissions (MtCO2e),Emissions YoY change (MtCO2e),Emissions YoY change (%),Share of emissions (%),Emissions intensity (gCO2e/kWh),Continent,Ember region,EU member,OECD member,G20 member,G7 member,ASEAN member
+Austria,AUT,2024-01-01,Country or economy,Solar,False,0.314,0.187,147.244,4.69,2.13,0.015,0.009,150.0,1.907,47.771,Europe,Europe,True,True,False,False,False
+Austria,AUT,2024-01-01,Country or economy,Hydro,False,3.806,1.16,43.84,56.852,3.518,0.091,0.027,42.188,11.568,23.91,Europe,Europe,True,True,False,False,False
+Austria,AUT,2024-01-01,Country or economy,Net imports,False,-0.357,-1.611,-128.469,-5.333,-30.609,0.0,0.0,,0.0,0.0,Europe,Europe,True,True,False,False,False
+Austria,AUT,2024-01-01,Country or economy,Wind,True,1.155,0.279,31.849,17.253,-0.404,0.014,0.003,27.273,1.78,12.121,Europe,Europe,True,True,False,False,False
+Austria,AUT,2024-01-01,Country or economy,Renewables,True,5.397,1.566,40.877,80.617,3.398,0.149,0.027,22.131,18.942,27.608,Europe,Europe,True,True,False,False,False
+Austria,AUT,2024-01-01,Country or economy,Fossil,True,1.298,0.167,14.766,19.389,-3.408,0.638,0.08,14.337,81.105,491.525,Europe,Europe,True,True,False,False,False
+Austria,AUT,2024-01-01,Country or economy,Total generation,True,6.695,1.734,34.953,100.006,0.01,0.787,0.106,15.565,100.047,117.55,Europe,Europe,True,True,False,False,False
+EU,,2024-07-01,Region,Solar,False,41.544,8.813,26.926,19.384,3.325,1.994,0.423,26.926,4.512,47.997,,,False,False,True,False,False
+EU,,2024-07-01,Region,Hydro,False,29.612,6.47,27.958,13.817,2.462,0.711,0.156,28.108,1.609,24.011,,,False,False,True,False,False
+EU,,2024-07-01,Region,Net imports,False,0.767,-2.378,-75.612,0.358,-1.185,0.0,0.0,,0.0,0.0,,,False,False,True,False,False
+EU,,2024-07-01,Region,Wind,True,26.566,-4.681,-14.981,12.396,-2.935,0.333,-0.058,-14.834,0.754,12.535,,,False,False,True,False,False
+EU,,2024-07-01,Region,Renewables,True,106.598,10.75,11.216,49.738,2.71,4.869,0.552,12.787,11.018,45.676,,,False,False,True,False,False
+EU,,2024-07-01,Region,Fossil,True,56.526,-4.427,-7.263,26.375,-3.532,39.06,-2.395,-5.777,88.387,691.009,,,False,False,True,False,False
+EU,,2024-07-01,Region,Total generation,True,214.318,10.507,5.155,100.0,0.0,44.192,-1.821,-3.958,100.0,206.198,,,False,False,True,False,False
+Germany,DEU,2024-07-01,Country or economy,Solar,False,10.441,2.031,24.15,28.889,5.789,0.501,0.097,24.01,4.321,47.984,Europe,Europe,True,True,True,True,False
+Germany,DEU,2024-07-01,Country or economy,Hydro,False,2.234,0.337,17.765,6.181,0.97,0.054,0.008,17.391,0.466,24.172,Europe,Europe,True,True,True,True,False
+Germany,DEU,2024-07-01,Country or economy,Net imports,False,4.309,1.197,38.464,11.922,3.374,0.0,0.0,,0.0,0.0,Europe,Europe,True,True,True,True,False
+Germany,DEU,2024-07-01,Country or economy,Wind,True,7.125,-2.935,-29.175,19.714,-7.918,0.09,-0.036,-28.571,0.776,12.632,Europe,Europe,True,True,True,True,False
+Germany,DEU,2024-07-01,Country or economy,Renewables,True,23.1,-0.597,-2.519,63.915,-1.175,1.402,0.062,4.627,12.091,60.693,Europe,Europe,True,True,True,True,False
+Germany,DEU,2024-07-01,Country or economy,Fossil,True,13.042,0.333,2.62,36.086,1.178,10.193,0.445,4.565,87.906,781.552,Europe,Europe,True,True,True,True,False
+Germany,DEU,2024-07-01,Country or economy,Total generation,True,36.142,-0.265,-0.728,100.001,0.0,11.595,0.507,4.573,99.997,320.818,Europe,Europe,True,True,True,True,False
+Türkiye,TUR,2024-07-01,Country or economy,Solar,False,3.054,0.734,31.638,8.94,1.492,0.147,0.036,32.432,0.916,48.134,Asia,Europe,False,True,True,False,False
+Türkiye,TUR,2024-07-01,Country or economy,Hydro,False,6.277,-0.223,-3.431,18.375,-2.493,0.151,-0.005,-3.205,0.941,24.056,Asia,Europe,False,True,True,False,False
+Türkiye,TUR,2024-07-01,Country or economy,Net imports,False,-0.05,-0.312,-119.084,-0.146,-0.987,0.0,0.0,,0.0,0.0,Asia,Europe,False,True,True,False,False
+Türkiye,TUR,2024-07-01,Country or economy,Wind,True,4.144,1.076,35.072,12.131,2.281,0.037,0.01,37.037,0.231,8.929,Asia,Europe,False,True,True,False,False
+Türkiye,TUR,2024-07-01,Country or economy,Renewables,True,14.934,1.628,12.235,43.718,0.999,0.503,0.05,11.038,3.134,33.682,Asia,Europe,False,True,True,False,False
+Türkiye,TUR,2024-07-01,Country or economy,Fossil,True,19.226,1.384,7.757,56.282,-1.0,15.547,0.944,6.464,96.867,808.645,Asia,Europe,False,True,True,False,False
+Türkiye,TUR,2024-07-01,Country or economy,Total generation,True,34.16,3.012,9.67,100.0,-0.001,16.05,0.994,6.602,100.001,469.848,Asia,Europe,False,True,True,False,False
+Ukraine,UKR,2022-01-01,Country or economy,Hydro,False,0.569,0.013,2.338,3.87,-0.117,0.014,0.001,7.692,0.334,24.605,Europe,Europe,False,False,False,False,False
+Ukraine,UKR,2022-01-01,Country or economy,Net imports,False,0.165,-0.021,-11.29,1.122,-0.212,0.0,0.0,,0.0,0.0,Europe,Europe,False,False,False,False,False
+Ukraine,UKR,2022-01-01,Country or economy,Wind,True,0.689,0.197,40.041,4.686,1.158,0.008,0.003,60.0,0.191,11.611,Europe,Europe,False,False,False,False,False
+Ukraine,UKR,2022-01-01,Country or economy,Renewables,True,1.258,0.21,20.038,8.556,1.041,0.021,0.002,10.526,0.502,16.693,Europe,Europe,False,False,False,False,False
+Ukraine,UKR,2022-01-01,Country or economy,Fossil,True,4.442,-1.292,-22.532,30.211,-10.906,4.112,-1.078,-20.771,98.222,925.709,Europe,Europe,False,False,False,False,False
+Ukraine,UKR,2022-01-01,Country or economy,Total generation,True,14.703,0.757,5.428,99.999,-0.004,4.186,-1.065,-20.282,99.99,284.704,Europe,Europe,False,False,False,False,False
