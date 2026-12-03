@@ -1,0 +1,34 @@
+
+# Cau hinh du an
+du_an:
+  ten: "Phan tich co cau nguon phat dien va GDP cua cac quoc gia Chau Au theo nam va mua"
+  nam_bat_dau: 2000
+  nam_ket_thuc: 2025
+
+# Duong dan du lieu
+du_lieu:
+  ember_yearly: "data/raw/release_generation_yearly_lower.csv"
+  ember_monthly: "data/raw/release_generation_monthly_lower.csv"
+  world_bank: "data/raw/API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_66103.csv"
+  external: "data/external"
+  interim: "data/interim"
+  processed: "data/processed"
+
+# Duong dan ket qua
+ket_qua:
+  hinh: "ket_qua/hinh"
+  bang: "ket_qua/bang"
+  bao_cao: "ket_qua/bao_cao"
+
+# Tham so xu ly
+tham_so:
+  encoding: "utf-8"
+  random_state: 42
+  test_size: 0.2
+
+# Cac nguon dien can phan tich
+nguon_dien:
+  - "Hydro"
+  - "Wind"
+  - "Solar"
+  - "Fossil"
