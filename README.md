@@ -27,6 +27,7 @@ pytest -q
 python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
 ```
 ## Cau truc thu muc
+```bash
 co_cau_dien_gdp/
 |-- README.md
 |-- PHAN_CONG.md
@@ -63,6 +64,7 @@ co_cau_dien_gdp/
     |-- BAO_CAO.pdf
     |-- SLIDE.pdf
     `-- tu_dien_du_lieu.md
+```
 
 ## Danh sach lop
 
