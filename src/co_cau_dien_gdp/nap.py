@@ -363,10 +363,12 @@ class BoNapWorldBankApi(BoNapDuLieu):
             LoiDinhDangDuLieu: Khi gia tri tham so cau hinh khong hop le.
         """
         duong_dan_chuoi = str(duong_dan).strip()
-        if duong_dan_chuoi.startswith(("http://", "https://")):
+        la_url_api = duong_dan_chuoi.startswith(("http://", "https://"))
+        if la_url_api:
             url_goc = duong_dan_chuoi
 
         super().__init__(duong_dan=duong_dan)
+        self._la_url_api = la_url_api
 
         if per_page <= 0:
             raise LoiDinhDangDuLieu("Tham so 'per_page' phai la so nguyen duong.")
@@ -832,11 +834,18 @@ class BoNapWorldBankApi(BoNapDuLieu):
             LoiDuLieuRong: Khi bang du lieu can luu bi rong.
             LoiThieuCot: Khi bang du lieu thieu cot bat buoc.
         """
-        dich = Path(duong_dan_luu) if duong_dan_luu is not None else self._duong_dan
-        if str(dich).strip().startswith(("http://", "https://")):
-            raise LoiDinhDangDuLieu(
-                "Khong the luu bo dem vao URL; hay truyen duong dan tep hop le."
-            )
+        if duong_dan_luu is None:
+            if self._la_url_api:
+                raise LoiDinhDangDuLieu(
+                    "Khong the luu bo dem vao URL; hay truyen duong dan tep hop le."
+                )
+            dich = self._duong_dan
+        else:
+            if str(duong_dan_luu).strip().startswith(("http://", "https://")):
+                raise LoiDinhDangDuLieu(
+                    "Khong the luu bo dem vao URL; hay truyen duong dan tep hop le."
+                )
+            dich = Path(duong_dan_luu)
 
         duoi_tep = dich.suffix.lower()
         if duoi_tep not in {".csv", ".json"}:
@@ -985,8 +994,7 @@ class BoNapWorldBankApi(BoNapDuLieu):
             LoiDuLieuRong: Khi nguon du lieu khong co ban ghi nao.
             LoiThieuCot: Khi bang du lieu thieu cot bat buoc.
         """
-        duong_dan_chuoi = str(self._duong_dan).strip()
-        if duong_dan_chuoi.startswith(("http://", "https://")):
+        if self._la_url_api:
             return self.tai_va_chuyen_doi()
         return self._doc_tu_bo_dem()
 
