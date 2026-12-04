@@ -1,0 +1,6 @@
+country_id,country_name,countryiso3code,indicator_id,indicator_name,date,value,unit,obs_status,decimal
+AT,Austria,AUT,NY.GDP.PCAP.PP.KD,"GDP per capita, PPP (constant 2021 international $)",2024,64812.45,,,1
+DE,Germany,DEU,NY.GDP.PCAP.PP.KD,"GDP per capita, PPP (constant 2021 international $)",2024,63540.12,,,1
+VN,Viet Nam,VNM,NY.GDP.PCAP.PP.KD,"GDP per capita, PPP (constant 2021 international $)",2024,15280.6,,,1
+TR,Turkiye,TUR,NY.GDP.PCAP.PP.KD,"GDP per capita, PPP (constant 2021 international $)",2024,39120.8,,,1
+VN,Viet Nam,VNM,NY.GDP.PCAP.PP.KD,"GDP per capita, PPP (constant 2021 international $)",2025,,,,1

@@ -1,0 +1,60 @@
+[
+  {
+    "page": 1,
+    "pages": 2,
+    "per_page": 3,
+    "total": 5,
+    "sourceid": "2",
+    "lastupdated": "2025-10-01"
+  },
+  [
+    {
+      "indicator": {
+        "id": "NY.GDP.PCAP.PP.KD",
+        "value": "GDP per capita, PPP (constant 2021 international $)"
+      },
+      "country": {
+        "id": "AT",
+        "value": "Austria"
+      },
+      "countryiso3code": "AUT",
+      "date": "2024",
+      "value": 64812.45,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 1
+    },
+    {
+      "indicator": {
+        "id": "NY.GDP.PCAP.PP.KD",
+        "value": "GDP per capita, PPP (constant 2021 international $)"
+      },
+      "country": {
+        "id": "DE",
+        "value": "Germany"
+      },
+      "countryiso3code": "DEU",
+      "date": "2024",
+      "value": 63540.12,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 1
+    },
+    {
+      "indicator": {
+        "id": "NY.GDP.PCAP.PP.KD",
+        "value": "GDP per capita, PPP (constant 2021 international $)"
+      },
+      "country": {
+        "id": "VN",
+        "value": "Viet Nam"
+      },
+      "countryiso3code": "VNM",
+      "date": "2024",
+      "value": 15280.6,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 1
+    }
+  ]
+]
