@@ -37,6 +37,12 @@ COT_BAT_BUOC_EMBER_CHUNG: tuple[str, ...] = (
 # Tep Ember phai co it nhat mot trong hai cot thoi gian nay
 COT_THOI_GIAN_EMBER: tuple[str, ...] = ("Date", "Year")
 
+# Anh xa tu khoa tep trong cau_hinh.yaml sang khoa danh sach cot bat buoc
+ANH_XA_KHOA_COT_EMBER: dict[str, str] = {
+    "san_luong_dien_theo_thang": "ember_thang_goc",
+    "san_luong_dien_theo_nam": "ember_nam_goc",
+}
+
 # Cac cot bat buoc sau khi lam phang du lieu tu World Bank API
 COT_BAT_BUOC_WORLD_BANK: tuple[str, ...] = (
     "countryiso3code",
@@ -128,38 +134,59 @@ class BoNapEmberCsv(BoNapDuLieu):
     def tu_cau_hinh(
         cls,
         cau_hinh: dict[str, object],
-        khoa_duong_dan: str = "ember_monthly",
+        khoa_duong_dan: str = "san_luong_dien_theo_thang",
     ) -> BoNapEmberCsv:
         """Tao BoNapEmberCsv tu tu dien cau hinh doc tu cau_hinh.yaml.
 
+        Ho tro cau truc chuan cua cau_hinh.yaml (`duong_dan.raw` +
+        `tep_du_lieu[khoa_duong_dan]` + `cot`) va ca cau truc gian luoc
+        (`du_lieu[khoa_duong_dan]`).
+
         Tham so:
             cau_hinh: Tu dien cau hinh cua du an.
-            khoa_duong_dan: Ten khoa trong muc `du_lieu` (vi du "ember_monthly").
+            khoa_duong_dan: Ten khoa tep trong `tep_du_lieu` (mac dinh
+                "san_luong_dien_theo_thang") hoac trong `du_lieu`.
 
         Tra ve:
-            Doi tuong BoNapEmberCsv da gan duong dan va encoding tu cau hinh.
+            Doi tuong BoNapEmberCsv da gan duong dan, encoding va cot bat buoc.
 
         Ngoai le:
-            LoiDinhDangDuLieu: Khi thieu khoa duong dan trong cau hinh.
+            LoiDinhDangDuLieu: Khi khong tim thay khoa duong dan trong cau hinh.
         """
+        muc_duong_dan = cau_hinh.get("duong_dan")
+        muc_tep = cau_hinh.get("tep_du_lieu")
         muc_du_lieu = cau_hinh.get("du_lieu")
-        if not isinstance(muc_du_lieu, dict) or khoa_duong_dan not in muc_du_lieu:
+
+        duong_dan: Path | None = None
+        if isinstance(muc_tep, dict) and khoa_duong_dan in muc_tep:
+            thu_muc_raw = "data/raw"
+            if isinstance(muc_duong_dan, dict) and "raw" in muc_duong_dan:
+                thu_muc_raw = str(muc_duong_dan["raw"])
+            duong_dan = Path(thu_muc_raw) / str(muc_tep[khoa_duong_dan])
+        elif isinstance(muc_du_lieu, dict) and khoa_duong_dan in muc_du_lieu:
+            duong_dan = Path(str(muc_du_lieu[khoa_duong_dan]))
+
+        if duong_dan is None:
             raise LoiDinhDangDuLieu(
-                f"Khong tim thay khoa '{khoa_duong_dan}' trong muc 'du_lieu' cua cau hinh."
+                f"Khong tim thay khoa '{khoa_duong_dan}' trong cau hinh."
             )
 
-        duong_dan = str(muc_du_lieu[khoa_duong_dan])
-
-        muc_tham_so = cau_hinh.get("tham_so")
         encoding = "utf-8"
+        muc_tham_so = cau_hinh.get("tham_so")
         if isinstance(muc_tham_so, dict) and "encoding" in muc_tham_so:
             encoding = str(muc_tham_so["encoding"])
 
-        cot_bat_buoc = None
-        if isinstance(muc_tham_so, dict) and "cot_bat_buoc_ember" in muc_tham_so:
-            danh_sach_cot = muc_tham_so["cot_bat_buoc_ember"]
-            if isinstance(danh_sach_cot, list):
-                cot_bat_buoc = [str(cot) for cot in danh_sach_cot]
+        cot_bat_buoc: list[str] | None = None
+        muc_cot = cau_hinh.get("cot")
+        khoa_cot = ANH_XA_KHOA_COT_EMBER.get(khoa_duong_dan)
+        if isinstance(muc_cot, dict) and khoa_cot and khoa_cot in muc_cot:
+            danh_sach = muc_cot[khoa_cot]
+            if isinstance(danh_sach, list):
+                cot_bat_buoc = [str(cot) for cot in danh_sach]
+        elif isinstance(muc_tham_so, dict) and "cot_bat_buoc_ember" in muc_tham_so:
+            danh_sach = muc_tham_so["cot_bat_buoc_ember"]
+            if isinstance(danh_sach, list):
+                cot_bat_buoc = [str(cot) for cot in danh_sach]
 
         return cls(duong_dan=duong_dan, encoding=encoding, cot_bat_buoc=cot_bat_buoc)
 
@@ -305,6 +332,10 @@ class BoNapEmberCsv(BoNapDuLieu):
             encoding_doc,
         )
         return df
+
+
+# Ten goi tuong thich nguoc
+NapCSV = BoNapEmberCsv
 
 
 class BoNapWorldBankApi(BoNapDuLieu):

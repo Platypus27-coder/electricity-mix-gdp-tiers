@@ -1,4 +1,4 @@
-"""Lop truu tuong va cac lop ngoai le dung chung cho du an."""
+"""Lop truu tuong, lop boc bang du lieu va cac ngoai le dung chung."""
 
 from __future__ import annotations
 
@@ -92,6 +92,12 @@ class LoiKetNoiApi(LoiDuLieu):
     """
 
 
+# Ten goi tuong thich nguoc cho cac mo-dun khac trong goi
+DuLieuError = LoiDuLieu
+ThieuCotError = LoiThieuCot
+DuLieuRongError = LoiDuLieuRong
+
+
 class BoNapDuLieu(ABC):
     """Lop truu tuong dinh nghia giao dien chung cho cac bo nap du lieu.
 
@@ -177,3 +183,74 @@ class BoNapDuLieu(ABC):
         if type(self) is not type(doi_tuong_khac):
             return False
         return self._duong_dan == doi_tuong_khac.duong_dan
+
+
+class BangDuLieu:
+    """Dong goi bang du lieu pandas va cung cap cac thong tin co ban.
+
+    Tham so:
+        du_lieu: Bang pandas DataFrame can dong goi.
+
+    Tra ve:
+        Doi tuong BangDuLieu.
+
+    Ngoai le:
+        Khong phat ngoai le khi khoi tao.
+    """
+
+    def __init__(self, du_lieu: pd.DataFrame) -> None:
+        """Khoi tao BangDuLieu bang ban sao cua DataFrame truyen vao.
+
+        Tham so:
+            du_lieu: Bang pandas DataFrame dau vao.
+
+        Tra ve:
+            Khong tra ve gia tri.
+
+        Ngoai le:
+            Khong phat ngoai le.
+        """
+        self.du_lieu = du_lieu.copy()
+
+    def __len__(self) -> int:
+        """Tra ve so dong cua bang du lieu.
+
+        Tham so:
+            Khong co tham so.
+
+        Tra ve:
+            So nguyen la so dong trong bang.
+
+        Ngoai le:
+            Khong phat ngoai le.
+        """
+        return len(self.du_lieu)
+
+    def __repr__(self) -> str:
+        """Tra ve chuoi mo ta kich thuoc bang du lieu.
+
+        Tham so:
+            Khong co tham so.
+
+        Tra ve:
+            Chuoi mo ta so dong va so cot.
+
+        Ngoai le:
+            Khong phat ngoai le.
+        """
+        return f"BangDuLieu(so_dong={len(self)}, so_cot={self.so_cot})"
+
+    @property
+    def so_cot(self) -> int:
+        """Tra ve so cot cua bang du lieu.
+
+        Tham so:
+            Khong co tham so.
+
+        Tra ve:
+            So nguyen la so cot trong bang.
+
+        Ngoai le:
+            Khong phat ngoai le.
+        """
+        return len(self.du_lieu.columns)

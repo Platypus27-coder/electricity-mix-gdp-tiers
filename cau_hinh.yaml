@@ -1,40 +1,38 @@
-
-# Cau hinh du an
 du_an:
-  ten: "Phan tich co cau nguon phat dien va GDP cua cac quoc gia Chau Au theo nam va mua"
-  nam_bat_dau: 2000
-  nam_ket_thuc: 2025
+  ten: "Co cau dien va GDP PPP theo quoc gia"
+  nhom: "24"
+  thanh_vien:
+    - mssv: "24280053"
+      ho_ten: "Le Minh Cuong"
+    - mssv: "24280070"
+      ho_ten: "Ngo Gia Huy"
+    - mssv: "24280074"
+      ho_ten: "Tran Tan Khai"
+    - mssv: "24280092"
+      ho_ten: "Bui Hoang Phat"
+  cau_hoi: "Giai doan 2000-2025, ty trong dien tai tao trung vi chenh lech bao nhieu diem phan tram giua cac nhom quoc gia phan tang theo GDP binh quan dau nguoi PPP (gia co dinh 2021), dong thoi co cau cac nguon phat dien chinh bien dong ra sao theo nam va theo mua?"
 
-# Duong dan du lieu
-du_lieu:
-  ember_yearly: "data/raw/release_generation_yearly_lower.csv"
-  ember_monthly: "data/raw/release_generation_monthly_lower.csv"
-  world_bank: "data/raw/API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_66103.csv"
-  world_bank_api_cache: "data/external/world_bank_gdp_ppp.csv"
+duong_dan:
+  raw: "data/raw"
   external: "data/external"
   interim: "data/interim"
   processed: "data/processed"
-
-# Duong dan ket qua
-ket_qua:
+  ket_qua: "ket_qua"
   hinh: "ket_qua/hinh"
   bang: "ket_qua/bang"
-  bao_cao: "ket_qua/bao_cao"
+  tom_tat: "ket_qua/tom_tat.json"
+  nhat_ky: "ket_qua/nhat_ky.log"
 
-# Tham so xu ly
-tham_so:
-  encoding: "utf-8"
-  random_state: 42
-  test_size: 0.2
+tep_du_lieu:
+  san_luong_dien_theo_thang: "release_generation_monthly_lower.csv"
+  san_luong_dien_theo_nam: "release_generation_yearly_lower.csv"
+  gdp: "API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_66103.csv"
 
-# Cac nguon dien can phan tich
-nguon_dien:
-  - "Hydro"
-  - "Wind"
-  - "Solar"
-  - "Fossil"
+doc_du_lieu:
+  gdp_skiprows: 4
+  ember_area_type_giu: "Country or economy"
+  ember_chi_lay_nguon_thanh_phan: true
 
-# Cau hinh nap du lieu tu World Bank REST API
 world_bank_api:
   url_goc: "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD"
   chi_so: "NY.GDP.PCAP.PP.KD"
@@ -53,3 +51,95 @@ world_bank_api:
     - "date"
     - "value"
 
+cot:
+  ember_thang_goc:
+    - "Area"
+    - "ISO 3 code"
+    - "Date"
+    - "Area type"
+    - "Electricity source"
+    - "Is aggregated source"
+    - "Generation (TWh)"
+  ember_nam_goc:
+    - "Area"
+    - "ISO 3 code"
+    - "Year"
+    - "Area type"
+    - "Electricity source"
+    - "Is aggregated source"
+    - "Generation (TWh)"
+  gdp_goc:
+    - "Country Name"
+    - "Country Code"
+    - "Indicator Name"
+    - "Indicator Code"
+  san_luong_chuan:
+    - country
+    - iso3
+    - date
+    - source
+    - generation_twh
+  gdp_chuan:
+    - country
+    - iso3
+    - year
+    - gdp_per_capita_ppp_2021
+
+phan_tich:
+  nam_bat_dau: 2000
+  nam_bat_dau_theo_thang: 2010
+  nam_ket_thuc: 2025
+  nguon_tai_tao: ["hydro", "wind", "solar", "bioenergy", "other_renewables"]
+  nguon_hoa_thach: ["coal", "gas", "other_fossil"]
+  nguon_chinh: ["hydro", "wind", "solar", "fossil"]
+  chuan_hoa_nguon:
+    hydro: "hydro"
+    "onshore wind": "wind"
+    "offshore wind": "wind"
+    wind: "wind"
+    solar: "solar"
+    bioenergy: "bioenergy"
+    "other renewables": "other_renewables"
+    nuclear: "nuclear"
+    lignite: "coal"
+    "hard coal": "coal"
+    coal: "coal"
+    gas: "gas"
+    "other fossil": "other_fossil"
+    fossil: "fossil"
+    "net imports": "net_imports"
+  nhom_gdp:
+    phuong_phap: "quartile"
+    nhan: ["Q1_thap", "Q2_trung_binh_thap", "Q3_trung_binh_cao", "Q4_cao"]
+  mua:
+    bac:
+      "12": "Dong"
+      "1": "Dong"
+      "2": "Dong"
+      "3": "Xuan"
+      "4": "Xuan"
+      "5": "Xuan"
+      "6": "Ha"
+      "7": "Ha"
+      "8": "Ha"
+      "9": "Thu"
+      "10": "Thu"
+      "11": "Thu"
+    nam:
+      "12": "Ha"
+      "1": "Ha"
+      "2": "Ha"
+      "3": "Thu"
+      "4": "Thu"
+      "5": "Thu"
+      "6": "Dong"
+      "7": "Dong"
+      "8": "Dong"
+      "9": "Xuan"
+      "10": "Xuan"
+      "11": "Xuan"
+
+bieu_do:
+  dpi: 150
+
+seed: 2026

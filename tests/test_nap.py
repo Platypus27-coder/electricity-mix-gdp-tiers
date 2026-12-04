@@ -166,6 +166,58 @@ def test_nap_du_lieu_sai_dinh_dang_ngay(tmp_path: Path) -> None:
         nap_du_lieu(tep_sai_ngay)
 
 
+def test_bo_nap_ember_tu_cau_hinh_chuan_monthly() -> None:
+    """Kiem tra tu_cau_hinh khop cau truc cau_hinh.yaml moi cho tep Monthly."""
+    cau_hinh_moi = {
+        "duong_dan": {"raw": str(THU_MUC_MAU)},
+        "tep_du_lieu": {"san_luong_dien_theo_thang": "ember_monthly_mau.csv"},
+        "cot": {
+            "ember_thang_goc": [
+                "Area",
+                "ISO 3 code",
+                "Date",
+                "Area type",
+                "Electricity source",
+                "Is aggregated source",
+                "Generation (TWh)",
+            ]
+        },
+    }
+    bo_nap = BoNapEmberCsv.tu_cau_hinh(
+        cau_hinh_moi, khoa_duong_dan="san_luong_dien_theo_thang"
+    )
+
+    assert bo_nap.duong_dan == TEP_MONTHLY_MAU
+    assert "Date" in bo_nap.cot_bat_buoc
+    assert len(bo_nap.nap()) == 34
+
+
+def test_bo_nap_ember_tu_cau_hinh_chuan_yearly() -> None:
+    """Kiem tra tu_cau_hinh khop cau truc cau_hinh.yaml moi cho tep Yearly."""
+    cau_hinh_moi = {
+        "duong_dan": {"raw": str(THU_MUC_MAU)},
+        "tep_du_lieu": {"san_luong_dien_theo_nam": "ember_yearly_mau.csv"},
+        "cot": {
+            "ember_nam_goc": [
+                "Area",
+                "ISO 3 code",
+                "Year",
+                "Area type",
+                "Electricity source",
+                "Is aggregated source",
+                "Generation (TWh)",
+            ]
+        },
+    }
+    bo_nap = BoNapEmberCsv.tu_cau_hinh(
+        cau_hinh_moi, khoa_duong_dan="san_luong_dien_theo_nam"
+    )
+
+    assert bo_nap.duong_dan == TEP_YEARLY_MAU
+    assert "Year" in bo_nap.cot_bat_buoc
+    assert len(bo_nap.nap()) == 35
+
+
 def test_bo_nap_ember_tu_cau_hinh_va_phuong_thuc_dac_biet() -> None:
     """Kiem tra classmethod tu_cau_hinh, property, __repr__ va __eq__."""
     cau_hinh_gia = {
