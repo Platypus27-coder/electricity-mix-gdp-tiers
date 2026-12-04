@@ -28,45 +28,68 @@ tep_du_lieu:
   san_luong_dien_theo_nam: "release_generation_yearly_lower.csv"
   gdp: "API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_66103.csv"
 
+doc_du_lieu:
+  gdp_skiprows: 4
+  ember_area_type_giu: "Country or economy"
+  ember_chi_lay_nguon_thanh_phan: true
+
 cot:
-  san_luong_bat_buoc:
+  ember_thang_goc:
+    - "Area"
+    - "ISO 3 code"
+    - "Date"
+    - "Area type"
+    - "Electricity source"
+    - "Is aggregated source"
+    - "Generation (TWh)"
+  ember_nam_goc:
+    - "Area"
+    - "ISO 3 code"
+    - "Year"
+    - "Area type"
+    - "Electricity source"
+    - "Is aggregated source"
+    - "Generation (TWh)"
+  gdp_goc:
+    - "Country Name"
+    - "Country Code"
+    - "Indicator Name"
+    - "Indicator Code"
+  san_luong_chuan:
     - country
     - iso3
     - date
     - source
     - generation_twh
-  gdp_bat_buoc:
+  gdp_chuan:
     - country
     - iso3
     - year
     - gdp_per_capita_ppp_2021
-  gdp_tuy_chon:
-    - hemisphere
 
 phan_tich:
   nam_bat_dau: 2000
+  nam_bat_dau_theo_thang: 2010
   nam_ket_thuc: 2025
-  nguon_tai_tao: ["hydro", "wind", "solar"]
-  nguon_hoa_thach: ["coal", "gas", "oil", "fossil"]
+  nguon_tai_tao: ["hydro", "wind", "solar", "bioenergy", "other_renewables"]
+  nguon_hoa_thach: ["coal", "gas", "other_fossil"]
   nguon_chinh: ["hydro", "wind", "solar", "fossil"]
   chuan_hoa_nguon:
     hydro: "hydro"
-    hydropower: "hydro"
-    "thuy dien": "hydro"
-    wind: "wind"
     "onshore wind": "wind"
     "offshore wind": "wind"
-    gio: "wind"
+    wind: "wind"
     solar: "solar"
-    "solar photovoltaic": "solar"
-    "mat troi": "solar"
+    bioenergy: "bioenergy"
+    "other renewables": "other_renewables"
+    nuclear: "nuclear"
+    lignite: "coal"
+    "hard coal": "coal"
     coal: "coal"
-    than: "coal"
     gas: "gas"
-    "natural gas": "gas"
-    oil: "oil"
-    petroleum: "oil"
+    "other fossil": "other_fossil"
     fossil: "fossil"
+    "net imports": "net_imports"
   nhom_gdp:
     phuong_phap: "quartile"
     nhan: ["Q1_thap", "Q2_trung_binh_thap", "Q3_trung_binh_cao", "Q4_cao"]

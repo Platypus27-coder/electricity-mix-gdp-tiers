@@ -27,7 +27,7 @@ pytest -q
 python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
 ```
 ## Cau truc thu muc
-```bash
+```text
 co_cau_dien_gdp/
 |-- README.md
 |-- PHAN_CONG.md
@@ -88,7 +88,6 @@ Cac con so se duoc sinh tu du lieu dau vao va ghi vao `ket_qua/tom_tat.json`. Ch
 
 ## Moi truong
 
-- Phien ban Python da dung de kiem tra bo ma trong moi truong hien tai: Python 3.13.5.
-- Moi truong kiem tra tu dong: Linux; moi truong nhom du kien su dung: Windows voi Git Bash.
-- Phien ban cac thu vien duoc ghim trong `requirements.txt`; can chay lai tren may Windows cua nhom truoc khi nop.
-- Sau khi cai them/bot thu vien trong moi truong ao, tao lai danh sach phu thuoc bang `python -m pip freeze > requirements.txt` khi `.venv` dang duoc kich hoat.
+- Python: 3.13.5.
+- He dieu hanh: Windows 10/11 (chay qua Git Bash hoac PowerShell).
+- Thu vien phu thuoc: ghim phien ban chinh xac trong `requirements.txt` (sinh bang `python -m pip freeze > requirements.txt` trong `.venv`).
