@@ -1,0 +1,44 @@
+[
+  {
+    "page": 2,
+    "pages": 2,
+    "per_page": 3,
+    "total": 5,
+    "sourceid": "2",
+    "lastupdated": "2025-10-01"
+  },
+  [
+    {
+      "indicator": {
+        "id": "NY.GDP.PCAP.PP.KD",
+        "value": "GDP per capita, PPP (constant 2021 international $)"
+      },
+      "country": {
+        "id": "TR",
+        "value": "Turkiye"
+      },
+      "countryiso3code": "TUR",
+      "date": "2024",
+      "value": 39120.8,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 1
+    },
+    {
+      "indicator": {
+        "id": "NY.GDP.PCAP.PP.KD",
+        "value": "GDP per capita, PPP (constant 2021 international $)"
+      },
+      "country": {
+        "id": "VN",
+        "value": "Viet Nam"
+      },
+      "countryiso3code": "VNM",
+      "date": "2025",
+      "value": null,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 1
+    }
+  ]
+]
