@@ -1,16 +1,3 @@
-du_an:
-  ten: "Co cau dien va GDP PPP theo quoc gia"
-  nhom: "24"
-  thanh_vien:
-    - mssv: "24280053"
-      ho_ten: "Le Minh Cuong"
-    - mssv: "24280070"
-      ho_ten: "Ngo Gia Huy"
-    - mssv: "24280074"
-      ho_ten: "Tran Tan Khai"
-    - mssv: "24280092"
-      ho_ten: "Bui Hoang Phat"
-  cau_hoi: "Giai doan 2000-2025, ty trong dien tai tao trung vi chenh lech bao nhieu diem phan tram giua cac nhom quoc gia phan tang theo GDP binh quan dau nguoi PPP (gia co dinh 2021), dong thoi co cau cac nguon phat dien chinh bien dong ra sao theo nam va theo mua?"
 
 duong_dan:
   raw: "data/raw"
@@ -26,10 +13,8 @@ duong_dan:
 tep_du_lieu:
   san_luong_dien_theo_thang: "release_generation_monthly_lower.csv"
   san_luong_dien_theo_nam: "release_generation_yearly_lower.csv"
-  gdp: "API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_66103.csv"
 
 doc_du_lieu:
-  gdp_skiprows: 4
   ember_area_type_giu: "Country or economy"
   ember_chi_lay_nguon_thanh_phan: true
 
@@ -73,17 +58,6 @@ cot:
     - "Country Code"
     - "Indicator Name"
     - "Indicator Code"
-  san_luong_chuan:
-    - country
-    - iso3
-    - date
-    - source
-    - generation_twh
-  gdp_chuan:
-    - country
-    - iso3
-    - year
-    - gdp_per_capita_ppp_2021
 
 phan_tich:
   nam_bat_dau: 2000
