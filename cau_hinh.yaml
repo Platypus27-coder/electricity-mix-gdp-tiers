@@ -28,7 +28,7 @@ world_bank_api:
   per_page: 1000
   timeout_giay: 30
   so_lan_thu_lai: 3
-  duong_dan_bo_dem: "data/external/world_bank_gdp_ppp.csv"
+  duong_dan_bo_dem: "data/external/world_bank_gdp_ppp.json"
   cot_bat_buoc:
     - "countryiso3code"
     - "country_name"
