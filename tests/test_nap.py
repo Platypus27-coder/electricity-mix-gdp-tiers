@@ -468,3 +468,60 @@ def test_nap_du_lieu_wb_tep_json_khong_ton_tai(tmp_path: Path) -> None:
     """Phat LoiTepKhongTonTai khi tep bo dem JSON khong ton tai."""
     with pytest.raises(LoiTepKhongTonTai):
         nap_du_lieu(tmp_path / "khong_ton_tai.json")
+
+# kiem thu tich hop: tai API, luu file .json, doc lai offline bang nap_du_lieu
+def test_wb_luu_json_va_doc_lai_offline(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Tai API -> luu file .json -> doc lai offline bang nap_du_lieu."""
+    monkeypatch.setattr(
+        "co_cau_dien_gdp.nap.urllib_request.urlopen",
+        _tao_ham_urlopen_nhieu_trang([]),
+    )
+
+    tep_json = tmp_path / "wb_cache.json"
+    bo_nap = BoNapWorldBankApi(duong_dan=tep_json)
+    df_goc = bo_nap.tai_va_chuyen_doi()
+    bo_nap.luu_bo_dem(df_goc)
+
+    df_doc_lai = nap_du_lieu(tep_json)
+    assert len(df_doc_lai) == len(df_goc)
+    assert set(df_doc_lai["countryiso3code"]) == set(df_goc["countryiso3code"])
+
+
+def test_wb_trang_2_loi_lan_dau_nhung_thu_lai_thanh_cong(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Trang 2 rot mang lan dau, thu lai lan 2 thanh cong thi van du 5 dong."""
+    trang_1 = TEP_WB_TRANG_1.read_bytes()
+    trang_2 = TEP_WB_TRANG_2.read_bytes()
+    da_rot_trang_2 = False
+
+    def _urlopen_gia(yeu_cau: object, timeout: int = 30) -> _PhanHoiHttpGia:
+        nonlocal da_rot_trang_2
+        del timeout
+        url = getattr(yeu_cau, "full_url", str(yeu_cau))
+        so_trang = dict(urllib_parse.parse_qsl(urllib_parse.urlsplit(url).query)).get("page")
+
+        if so_trang == "2" and not da_rot_trang_2:
+            da_rot_trang_2 = True
+            raise urllib_error.URLError("Mat mang tam thoi o trang 2")
+
+        return _PhanHoiHttpGia(trang_2 if so_trang == "2" else trang_1)
+
+    monkeypatch.setattr("co_cau_dien_gdp.nap.urllib_request.urlopen", _urlopen_gia)
+
+    bo_nap = BoNapWorldBankApi(duong_dan=tmp_path / "wb.csv", so_lan_thu_lai=2)
+    df = bo_nap.tai_va_chuyen_doi()
+    assert len(df) == 5
+
+
+def test_wb_tham_so_khoi_tao_sai(tmp_path: Path) -> None:
+    """Truyen sai nam hoac per_page <= 0 phai bao LoiDinhDangDuLieu."""
+    with pytest.raises(LoiDinhDangDuLieu):
+        BoNapWorldBankApi(duong_dan=tmp_path / "wb.csv", nam_bat_dau=2025, nam_ket_thuc=2020)
+
+    with pytest.raises(LoiDinhDangDuLieu):
+        BoNapWorldBankApi(duong_dan=tmp_path / "wb.csv", per_page=0)
