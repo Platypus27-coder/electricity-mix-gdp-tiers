@@ -6,6 +6,7 @@ duong_dan:
   ket_qua: "ket_qua"
   hinh: "ket_qua/hinh"
   bang: "ket_qua/bang"
+  phan_tich_mua: "ket_qua/phan_tich_mua"
   tom_tat: "ket_qua/tom_tat.json"
   nhat_ky: "ket_qua/nhat_ky.log"
 
@@ -15,6 +16,11 @@ tep_du_lieu:
   ember_thang_sach: "ember_monthly_clean.csv"
   ember_nam_sach: "ember_yearly_clean.csv"
   world_bank_sach: "world_bank_clean.csv"
+  bang_co_cau_mua: "co_cau_nguon_theo_mua.csv"
+  bang_xu_huong_mua_nam: "xu_huong_tai_tao_theo_mua_nam.csv"
+  tom_tat_phan_tich_mua: "tom_tat_phan_tich_mua.json"
+  bieu_do_so_sanh_mua: "b1_so_sanh_co_cau_nguon_theo_mua.png"
+  bieu_do_xu_huong_mua: "b2_xu_huong_ty_trong_tai_tao_theo_mua.png"
 
 tham_so:
   encoding: "utf-8"
@@ -102,6 +108,19 @@ cot:
     - "renewable generation"
     - "fossil generation"
     - "total generation"
+  ung_vien_iso3: ["iso3", "ISO 3 code", "countryiso3code", "Country Code"]
+  ung_vien_ngay: ["Date", "date"]
+  ung_vien_nam: ["Year", "year"]
+  ung_vien_mua: ["Season", "season"]
+  nguon_dang_dai: "source"
+  san_luong_dang_dai: "generation_twh"
+  co_mua_day_du: "mua_day_du"
+  chi_so_giai_doan_2:
+    - "Renewable Generation"
+    - "Fossil Generation"
+    - "Total Generation"
+    - "Renewable Share"
+    - "Fossil Share"
 
 phan_tich:
   nam_bat_dau: 2000
@@ -109,6 +128,10 @@ phan_tich:
   nam_ket_thuc: 2025
   nguong_lech_twh: 0.05
   iqr_he_so: 1.5
+  chi_mua_day_du: true
+  so_chu_so_thap_phan_bang: 6
+  so_chu_so_thap_phan_tom_tat: 2
+  thu_tu_mua: ["Spring", "Summer", "Autumn", "Winter"]
   nguon_tai_tao: ["hydro", "wind", "solar", "bioenergy", "other_renewables"]
   nguon_hoa_thach: ["coal", "gas", "other_fossil"]
   nguon_hat_nhan: ["nuclear"]
@@ -164,5 +187,34 @@ phan_tich:
 
 bieu_do:
   dpi: 150
+  dpi_toi_thieu: 150
+  cot_nguon_so_sanh:
+    - "Hydro Share"
+    - "Wind Share"
+    - "Solar Share"
+    - "Fossil Share"
+  kich_thuoc_hinh:
+    so_sanh_mua: [10.5, 6.0]
+    xu_huong_mua: [11.0, 6.0]
+  mau_nguon:
+    "Hydro Share": "#1f77b4"
+    "Wind Share": "#17becf"
+    "Solar Share": "#f2a900"
+    "Fossil Share": "#595959"
+  nhan_nguon:
+    "Hydro Share": "Hydro"
+    "Wind Share": "Wind"
+    "Solar Share": "Solar"
+    "Fossil Share": "Fossil"
+  mau_mua:
+    Spring: "#2ca02c"
+    Summer: "#e67e22"
+    Autumn: "#8c564b"
+    Winter: "#1f77b4"
+  ky_hieu_mua:
+    Spring: "o"
+    Summer: "o"
+    Autumn: "o"
+    Winter: "o"
 
 seed: 2026
